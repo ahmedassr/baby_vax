@@ -55,15 +55,16 @@ Future<void> loadIconFont() async {
 }
 
 Future<void> shoot(WidgetTester tester, String name, Variant v) async {
-  final RenderRepaintBoundary boundary = tester.renderObject(
-      find.byType(RepaintBoundary).first) as RenderRepaintBoundary;
+  final RenderRepaintBoundary boundary =
+      tester.renderObject(find.byType(RepaintBoundary).first)
+          as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final ui.Image image = await boundary.toImage(pixelRatio: 2);
     final ByteData? png =
         await image.toByteData(format: ui.ImageByteFormat.png);
-    final File file = File(
-        '$outDir/${name}_${v.locale}_${v.brightness.name}.png')
-      ..createSync(recursive: true);
+    final File file =
+        File('$outDir/${name}_${v.locale}_${v.brightness.name}.png')
+          ..createSync(recursive: true);
     file.writeAsBytesSync(png!.buffer.asUint8List());
   });
 }
@@ -178,8 +179,7 @@ void main() {
             date: DateTime(2027, 1, 15),
             weightKg: 3.2,
             heightCm: 49.1),
-        MeasurementModel(
-            id: 'm2', date: DateTime(2027, 2, 15), weightKg: 4.1),
+        MeasurementModel(id: 'm2', date: DateTime(2027, 2, 15), weightKg: 4.1),
         MeasurementModel(
             id: 'm3', date: DateTime(2027, 3, 10), weightKg: 5.0, headCm: 38.3),
       ];
